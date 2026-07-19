@@ -56,3 +56,15 @@ def test_inclusion_projections_page_loads_without_error():
     at = _run()
     at.sidebar.radio[0].set_value("Inclusion Projections").run()
     assert not at.exception
+
+
+def test_target_progress_table_uses_latest_observation_not_first_row():
+    """Regression test: the target-progress table must show the chronologically latest
+    observation (e.g. ACC_OWNERSHIP = 49%, 2024) as "Current", not whichever row happens to be
+    physically last/first in the underlying CSV (e.g. the 2011 = 14% row, added by a later
+    enrichment append)."""
+    at = _run()
+    at.sidebar.radio[0].set_value("Inclusion Projections").run()
+    target_df = at.dataframe[0].value
+    acc_row = target_df[target_df["Indicator"] == "Account Ownership Rate"].iloc[0]
+    assert acc_row["Current"] == 49.0

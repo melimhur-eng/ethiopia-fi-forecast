@@ -96,7 +96,7 @@ def render_overview() -> None:
             title="Account ownership growth between waves is decelerating",
         )
         fig.update_traces(texttemplate="+%{text:.0f}pp", textposition="outside", marker_color="#2A6DB5")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
     with right:
         st.subheader("P2P vs. ATM crossover")
@@ -112,7 +112,7 @@ def render_overview() -> None:
             title={"text": "P2P transactions / ATM withdrawals (mid-2025)"},
         ))
         fig.update_layout(height=280, margin=dict(t=60, b=10))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
         st.caption(
             f"P2P: {p2p['value_numeric'].iloc[-1]/1e6:.0f}M transactions vs. "
             f"ATM: {atm['value_numeric'].iloc[-1]/1e6:.0f}M (mid-2025). A ratio above 1.0 means "
@@ -166,7 +166,7 @@ def render_trends() -> None:
     if show_events:
         for _, ev in evts.iterrows():
             fig.add_vline(x=ev["observation_date"].timestamp() * 1000, line_dash="dot", line_color="gray", opacity=0.5)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
     download_button_for(filtered, "Download this indicator's data (CSV)", f"{indicator_code}.csv")
 
     st.divider()
@@ -182,7 +182,7 @@ def render_trends() -> None:
     )
     fig2.update_traces(texttemplate="%{text:.1f}M", textposition="outside")
     fig2.update_layout(showlegend=False)
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width='stretch')
 
     st.divider()
     st.subheader("Gender gap trend")
@@ -191,14 +191,14 @@ def render_trends() -> None:
     fig3.add_trace(go.Scatter(x=gap["year"], y=gap["male"], name="Male", mode="lines+markers", line_color="#2A6DB5"))
     fig3.add_trace(go.Scatter(x=gap["year"], y=gap["female"], name="Female", mode="lines+markers", line_color="#C0392B"))
     fig3.update_layout(title="Account ownership by gender", yaxis_title="% of adults")
-    st.plotly_chart(fig3, use_container_width=True)
+    st.plotly_chart(fig3, width='stretch')
 
     st.divider()
     st.subheader("Observation coverage (indicator x year)")
     coverage = temporal_coverage(df)
     fig4 = px.imshow(coverage, aspect="auto", color_continuous_scale="Blues",
                       labels={"x": "Year", "y": "Indicator", "color": "# observations"})
-    st.plotly_chart(fig4, use_container_width=True)
+    st.plotly_chart(fig4, width='stretch')
 
 
 # --------------------------------------------------------------------------------------
@@ -240,7 +240,7 @@ def render_forecasts() -> None:
                 name="Base 95% CI",
             ))
         fig.update_layout(title="Access: Account Ownership Rate forecast", yaxis_title="% of adults 15+")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
         target = targets(df)
         target_row = target[target["indicator_code"] == "ACC_OWNERSHIP"].iloc[0]
@@ -274,7 +274,7 @@ def render_forecasts() -> None:
                                   mode="lines", line=dict(width=0), fill="tonexty",
                                   fillcolor="rgba(42,109,181,0.15)", name="Judgment-based band"))
         fig.update_layout(title="Usage: Digital Payment Adoption Rate forecast", yaxis_title="% of adults 15+")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
         st.subheader("Key projected milestones")
         st.markdown(
@@ -314,10 +314,14 @@ def render_projections() -> None:
     tgt = targets(df)
     rows = []
     for _, t in tgt.iterrows():
-        current = obs.loc[obs["indicator_code"] == t["indicator_code"], "value_numeric"]
-        if current.empty:
+        # GEN_MM_SHARE's own observations are gender="female" by definition (it *is* the female
+        # share); every other target indicator here is a gender="all" aggregate. Query the series
+        # sorted by date and take the actual current gender for this indicator's series.
+        current_gender = "female" if t["indicator_code"] == "GEN_MM_SHARE" else "all"
+        current_series = indicator_time_series(df, t["indicator_code"], gender=current_gender)
+        if current_series.empty:
             continue
-        current_val = current.iloc[-1]
+        current_val = current_series["value_numeric"].iloc[-1]
         rows.append({
             "Indicator": t["indicator"], "Target": t["value_numeric"], "Target year": t["observation_date"].year,
             "Current": current_val, "Progress (%)": 100 * current_val / t["value_numeric"],
@@ -327,8 +331,8 @@ def render_projections() -> None:
         target_df, x="Indicator", y=["Current", "Target"], barmode="group",
         title="Current value vs. official target", labels={"value": "Value", "variable": ""},
     )
-    st.plotly_chart(fig, use_container_width=True)
-    st.dataframe(target_df, use_container_width=True, hide_index=True)
+    st.plotly_chart(fig, width='stretch')
+    st.dataframe(target_df, width='stretch', hide_index=True)
 
     st.divider()
     st.subheader("Answers to the consortium's key questions")
@@ -380,7 +384,11 @@ PAGES = {
 }
 
 st.sidebar.title("Ethiopia FI Forecast")
-selected_page = st.sidebar.radio("Navigate", list(PAGES.keys()))
+page_names = list(PAGES.keys())
+requested_page = st.query_params.get("page", page_names[0])
+default_index = page_names.index(requested_page) if requested_page in page_names else 0
+selected_page = st.sidebar.radio("Navigate", page_names, index=default_index)
+st.query_params["page"] = selected_page
 st.sidebar.divider()
 st.sidebar.download_button(
     "Download full enriched dataset (CSV)", df.to_csv(index=False), file_name="ethiopia_fi_enriched.csv", mime="text/csv"
