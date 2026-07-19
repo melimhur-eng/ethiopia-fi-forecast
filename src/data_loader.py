@@ -64,6 +64,7 @@ def impact_links_with_event_details(df: pd.DataFrame) -> pd.DataFrame:
     ].rename(
         columns={
             "record_id": "event_record_id",
+            "category": "event_category",
             "indicator": "event_name",
             "indicator_code": "event_code",
             "observation_date": "event_date",
