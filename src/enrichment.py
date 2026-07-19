@@ -200,6 +200,21 @@ NEW_OBSERVATIONS = [
         "original_text": "Smartphone Ownership by Gender: Men: 18% | Women: 6% | Gender gap: 43%",
         "notes": "See notes on REC_0046 (same reliability caveat).",
     },
+    {
+        "record_id": "REC_0048", "record_type": "observation", "pillar": "ACCESS",
+        "indicator": "Account Ownership Rate", "indicator_code": "ACC_OWNERSHIP",
+        "indicator_direction": "higher_better", "value_numeric": 14.0, "value_type": "percentage",
+        "unit": "% of adults 15+", "observation_date": "2011-12-31", "gender": "all", "location": "national",
+        "source_name": "Global Findex 2011", "source_type": "survey",
+        "source_url": "https://www.worldbank.org/en/publication/globalfindex",
+        "confidence": "high",
+        "original_text": "Ethiopia's trajectory: 2011 | 14% | —",
+        "notes": "The challenge brief's own 'Ethiopia's trajectory' table (2011-2024) cites this figure, but "
+                 "the starter dataset's observations only started at 2014 -- the first Findex wave (2011) was "
+                 "missing entirely, understating both the time span (14 vs. 11 years) and the true magnitude of "
+                 "the 2011-2014 jump (+8pp) relative to later waves. Added to complete the full 5-point historical "
+                 "series used for trend/EDA/forecasting.",
+    },
 ]
 
 NEW_EVENTS = [
