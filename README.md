@@ -85,12 +85,13 @@ with source, original quote, confidence, and rationale.
 
 ## Reports
 
-- `reports/interim_report.md` — interim submission report.
-- `reports/final_report.md` — final blog-post-style report (executive summary, methodology,
-  insights, impact model, forecasts, dashboard walkthrough, limitations).
+The interim and final reports (executive summary, methodology, insights, impact model, forecasts,
+dashboard walkthrough, limitations) are submitted separately via the challenge's submission form,
+not stored in this repository. `reports/figures/` still holds every chart (including dashboard
+screenshots) referenced by those reports.
 
 ## Limitations
 
 Ethiopia has only **5** Global Findex observations spanning 2011–2024 for Access, and 2 points for
 Usage-adjacent mobile money ownership. All forecasts and event-impact estimates carry wide
-uncertainty; see the notebooks and final report for full caveats.
+uncertainty; see the notebooks for full caveats.
