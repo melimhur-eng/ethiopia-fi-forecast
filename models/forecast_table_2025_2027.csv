@@ -1,0 +1,19 @@
+indicator,year,scenario,trend_only,with_events
+Access (Account Ownership),2025,base,49.94347957287897,52.94347957287897
+Access (Account Ownership),2025,optimistic,50.17934946609871,53.92934946609871
+Access (Account Ownership),2025,pessimistic,49.660435701015274,51.760435701015275
+Access (Account Ownership),2026,base,50.826045772035236,64.32604577203523
+Access (Account Ownership),2026,optimistic,51.28255721504404,68.15755721504404
+Access (Account Ownership),2026,pessimistic,50.27823204042466,59.72823204042466
+Access (Account Ownership),2027,base,51.655089281380064,66.65508928138007
+Access (Account Ownership),2027,optimistic,52.318861601725075,71.06886160172508
+Access (Account Ownership),2027,pessimistic,50.858562496966044,61.358562496966044
+Usage (Digital Payment Adoption),2025,base,,36.583333333333336
+Usage (Digital Payment Adoption),2025,optimistic,,36.979166666666664
+Usage (Digital Payment Adoption),2025,pessimistic,,36.108333333333334
+Usage (Digital Payment Adoption),2026,base,,38.166666666666664
+Usage (Digital Payment Adoption),2026,optimistic,,38.958333333333336
+Usage (Digital Payment Adoption),2026,pessimistic,,37.21666666666667
+Usage (Digital Payment Adoption),2027,base,,39.75
+Usage (Digital Payment Adoption),2027,optimistic,,40.9375
+Usage (Digital Payment Adoption),2027,pessimistic,,38.324999999999996
