@@ -48,31 +48,6 @@ _COMMON = {"collected_by": COLLECTED_BY, "collection_date": COLLECTION_DATE}
 
 NEW_OBSERVATIONS = [
     {
-        "record_id": "REC_0034", "record_type": "observation", "pillar": "ACCESS",
-        "indicator": "Account Ownership Rate", "indicator_code": "ACC_OWNERSHIP",
-        "indicator_direction": "higher_better", "value_numeric": 48.0, "value_type": "percentage",
-        "unit": "% of adults 15+", "observation_date": "2021-12-31", "gender": "male", "location": "national",
-        "source_name": "World Bank Global Findex 2021 (gender breakdown)", "source_type": "news",
-        "source_url": "https://shega.co/news/the-numbers-dont-lie-ethiopias-gender-gap-in-digital-financial-services-runs-deep",
-        "confidence": "medium",
-        "original_text": "only 35% of women in Ethiopia have access to formal financial services, compared to 48% of men",
-        "notes": "Secondary source (Shega, summarizing World Bank Global Findex 2021). Could not independently "
-                 "verify against the primary World Bank Gender Data Portal table (country-level tables not "
-                 "directly retrievable); implies a 13pp gap, which differs from the pre-existing GEN_GAP_ACC "
-                 "record of 20pp for 2021 -- flagged as a data-quality discrepancy across sources, not resolved.",
-    },
-    {
-        "record_id": "REC_0035", "record_type": "observation", "pillar": "ACCESS",
-        "indicator": "Account Ownership Rate", "indicator_code": "ACC_OWNERSHIP",
-        "indicator_direction": "higher_better", "value_numeric": 35.0, "value_type": "percentage",
-        "unit": "% of adults 15+", "observation_date": "2021-12-31", "gender": "female", "location": "national",
-        "source_name": "World Bank Global Findex 2021 (gender breakdown)", "source_type": "news",
-        "source_url": "https://shega.co/news/the-numbers-dont-lie-ethiopias-gender-gap-in-digital-financial-services-runs-deep",
-        "confidence": "medium",
-        "original_text": "only 35% of women in Ethiopia have access to formal financial services, compared to 48% of men",
-        "notes": "See notes on REC_0034 (same source/caveat, paired male/female figures for the same survey wave).",
-    },
-    {
         "record_id": "REC_0036", "record_type": "observation", "pillar": "ACCESS",
         "indicator": "Account Ownership Rate", "indicator_code": "ACC_OWNERSHIP",
         "indicator_direction": "higher_better", "value_numeric": 56.53, "value_type": "percentage",
@@ -81,9 +56,12 @@ NEW_OBSERVATIONS = [
         "source_url": "https://genderdata.worldbank.org/en/indicator/fx-own-totl-zs",
         "confidence": "medium",
         "original_text": "Women in Ethiopia (41.62%) have notably lower ownership rates than men (56.53%) in 2024",
-        "notes": "Retrieved via search summary of the World Bank Gender Data Portal indicator page (direct table "
-                 "not fetchable in this session); implies a ~15pp gender gap, vs. the pre-existing GEN_GAP_ACC "
-                 "record of 18pp for 2024 (GSMA) -- another cross-source discrepancy, documented not resolved.",
+        "notes": "The starter dataset already had a male/female ACC_OWNERSHIP split for 2021 (REC_0004/0005: "
+                 "56%/36%, high confidence, exactly matching GEN_GAP_ACC=20pp) but none for 2024 -- this fills "
+                 "that gap. Retrieved via search summary of the World Bank Gender Data Portal indicator page "
+                 "(direct table not fetchable in this session); implies a ~15pp gap for 2024, vs. the "
+                 "pre-existing GEN_GAP_ACC record of 18pp (GSMA) -- a small cross-source discrepancy, documented "
+                 "not resolved.",
     },
     {
         "record_id": "REC_0037", "record_type": "observation", "pillar": "ACCESS",
